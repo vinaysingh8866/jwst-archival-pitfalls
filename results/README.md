@@ -1,8 +1,7 @@
 # Run evidence
 
 Summaries from the runs that produced the numbers in the main README. Paths are
-scrubbed; candidate tables themselves are on Zenodo
-(https://doi.org/10.5281/zenodo.19394042) and are not duplicated here.
+scrubbed; the candidate tables themselves are not included here.
 
 | File | Run | What it contains |
 |---|---|---|
