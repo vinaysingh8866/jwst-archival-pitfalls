@@ -18,10 +18,13 @@ Everything here was measured on real runs: 27 NIRCam fields and 690,358 sources 
 ## 1. Photometric high-redshift candidates
 
 **Run:** EAZY photo-z on ~690k sources across 27 fields; sources with z_phot > 6 selected; 16 automated checks per candidate.
-**Outcome:** 318 gold-tier candidates before reference-catalog expansion, 83 after, 0 surviving at z > 6.
+**Outcome:** 318 gold-tier candidates before reference-catalog expansion, 83 after. The number at z > 6 is not established.
+
+**Correction:** an earlier version listed 0 surviving at z > 6. The pipeline replaced fluxes below S/N 2 with NaN and then read those bands as uncovered, so most real dropouts were never selected (1 of 64 recovered in an injection test). The failure modes below still describe the candidates that were inspected.
 
 | Failure mode | Signature | Check |
 |---|---|---|
+| Non-detections stored as missing data | Few or no dropouts selected; photo-z ignores the blue bands | Keep the measured flux and error for every covered band; inject artificial dropouts and require them to be recovered |
 | Photo-z grid ceiling | Every source with z > 12.8 returns z = 12.87308 exactly, the top of the template grid | Reject any z equal to the grid maximum; extend the grid or treat as unconstrained |
 | Reference-catalog gap | Fields with no published JWST catalog show 28 to 49 percent "unmatched" sources | Unmatched fraction above ~10 percent means the reference set is incomplete, not that the field is novel; a source brighter than mag 23 with zero matches is a catalog gap |
 | V-shaped SED | Flux dip of more than 1 mag between adjacent bands, mimicking a Lyman break | Reject dips > 1 mag; require a monotonic break with ≥ 2 bands above it and no detection below it |
